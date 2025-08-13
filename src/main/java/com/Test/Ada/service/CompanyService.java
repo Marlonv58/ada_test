@@ -38,20 +38,6 @@ public class CompanyService {
     }
 
     @Transactional(readOnly = true)
-    public List<CompanyAppVersionDto> getAllCompanyAppVersionsDistinct() {
-        List<Object[]> results = companyRepository.findAllCompanyAppVersionsDistinct();
-        return results.stream()
-            .map(result -> new CompanyAppVersionDto(
-                (String) result[0],
-                (String) result[1],
-                (String) result[2],
-                (String) result[3]
-            ))
-            .distinct()
-            .toList();
-    }
-
-    @Transactional(readOnly = true)
     public List<String> findDuplicateCompanies() {
         List<Object[]> results = companyRepository.findDuplicateCompaniesByName();
         return results.stream()
